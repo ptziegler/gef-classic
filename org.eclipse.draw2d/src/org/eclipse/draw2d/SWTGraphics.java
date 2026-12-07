@@ -81,8 +81,11 @@ public class SWTGraphics extends NativeGraphics {
 		public void setOn(GC gc, int translateX, int translateY) {
 			int xInt = (int) Math.floor(left);
 			int yInt = (int) Math.floor(top);
+			System.out.println("--> " + new Rectangle(xInt + translateX, yInt + translateY,
+					(int) Math.ceil(right) - xInt, (int) Math.ceil(bottom) - yInt));
 			gc.setClipping(xInt + translateX, yInt + translateY, (int) Math.ceil(right) - xInt,
 					(int) Math.ceil(bottom) - yInt);
+			System.out.println("<--" + gc.getClipping());
 		}
 	}
 
